@@ -17,7 +17,6 @@ class OrderController extends Controller
             'status'        => 'pending',
         ]);
 
-        // Gán danh sách món ăn vào đơn qua attach
         if ($request->has('foods')) {
             foreach ($request->foods as $item) {
                 $order->foods()->attach($item['food_id'], [
@@ -32,7 +31,6 @@ class OrderController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    // Xem chi tiết đơn hàng
     public function show($id): JsonResponse
     {
         $order = Order::with('foods')->find($id);
